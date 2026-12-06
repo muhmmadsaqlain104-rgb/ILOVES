@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDFMaster — Free Online PDF Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="homeLogo">
+        <span class="logo-icon"><i class="fa-solid fa-file-pdf"></i></span>
+        <span class="logo-text">PDF<strong>Master</strong></span>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-btn" data-quick-tool="merge">Merge PDF</button>
+        <button class="nav-btn" data-quick-tool="split">Split PDF</button>
+        <button class="nav-btn" data-quick-tool="img2pdf">JPG to PDF</button>
+        <button class="nav-btn" data-quick-tool="pdf2jpg">PDF to JPG</button>
+      </nav>
+      <div class="nav-badge">
+        <i class="fa-solid fa-shield-halved"></i> 100% Private (Browser-Based)
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="heroSection">
+    <div class="hero-content">
+      <h1>Every tool you need to work with PDFs in one place</h1>
+      <p>Merge, split, convert, rotate, and watermark PDFs right in your browser. Fast, free, and your files never leave your device.</p>
+      
+      <!-- Search & Category Filter -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="toolSearch" placeholder="Search for a PDF tool (e.g., merge, split, watermark)..." />
+      </div>
+
+      <div class="category-tabs">
+        <button class="tab-btn active" data-category="all">All Tools</button>
+        <button class="tab-btn" data-category="organize">Organize PDF</button>
+        <button class="tab-btn" data-category="convert">Convert PDF</button>
+        <button class="tab-btn" data-category="edit">Edit & Security</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Grid -->
+  <main class="container" id="toolsGridSection">
+    <div class="tools-grid" id="toolsGrid">
+
+      <div class="tool-card" data-tool="merge" data-category="organize" data-keywords="merge combine join pdf">
+        <div class="card-icon red"><i class="fa-solid fa-object-group"></i></div>
+        <h3>Merge PDF</h3>
+        <p>Combine multiple PDF files into one single document in the exact order you want.</p>
+      </div>
+
+      <div class="tool-card" data-tool="split" data-category="organize" data-keywords="split extract separate pages pdf">
+        <div class="card-icon orange"><i class="fa-solid fa-scissors"></i></div>
+        <h3>Split PDF</h3>
+        <p>Extract specific page ranges or separate every page into individual PDF files.</p>
+      </div>
+
+      <div class="tool-card" data-tool="img2pdf" data-category="convert" data-keywords="jpg png image convert to pdf">
+        <div class="card-icon yellow"><i class="fa-solid fa-images"></i></div>
+        <h3>JPG / PNG to PDF</h3>
+        <p>Convert your images into a clean, high-quality PDF document in seconds.</p>
+      </div>
+
+      <div class="tool-card" data-tool="pdf2jpg" data-category="convert" data-keywords="pdf to jpg image export convert">
+        <div class="card-icon green"><i class="fa-solid fa-file-image"></i></div>
+        <h3>PDF to JPG</h3>
+        <p>Convert each page of a PDF file into high-resolution JPG images inside a ZIP.</p>
+      </div>
+
+      <div class="tool-card" data-tool="rotate" data-category="edit" data-keywords="rotate turn flip orientation pdf">
+        <div class="card-icon blue"><i class="fa-solid fa-rotate-right"></i></div>
+        <h3>Rotate PDF</h3>
+        <p>Rotate your PDF pages 90°, 180°, or 270° clockwise and save permanently.</p>
+      </div>
+
+      <div class="tool-card" data-tool="remove" data-category="organize" data-keywords="delete remove pages pdf">
+        <div class="card-icon purple"><i class="fa-solid fa-trash-can"></i></div>
+        <h3>Remove Pages</h3>
+        <p>Delete unwanted pages from your PDF document quickly and cleanly.</p>
+      </div>
+
+      <div class="tool-card" data-tool="watermark" data-category="edit" data-keywords="watermark stamp text brand pdf">
+        <div class="card-icon teal"><i class="fa-solid fa-stamp"></i></div>
+        <h3>Add Watermark</h3>
+        <p>Stamp custom text over your PDF pages with adjustable opacity and size.</p>
+      </div>
+
+      <div class="tool-card" data-tool="pagenumbers" data-category="edit" data-keywords="page numbers numbering footer pdf">
+        <div class="card-icon pink"><i class="fa-solid fa-list-ol"></i></div>
+        <h3>Add Page Numbers</h3>
+        <p>Automatically insert clean page numbers into the footer of your PDF.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Active Tool Workspace (Hidden by default) -->
+  <section class="workspace hidden" id="workspaceSection">
+    <div class="workspace-header">
+      <button class="back-btn" id="backToTools">
+        <i class="fa-solid fa-arrow-left"></i> All Tools
+      </button>
+      <div class="workspace-title">
+        <h2 id="activeToolTitle">Tool Name</h2>
+        <p id="activeToolDesc">Tool description goes here.</p>
+      </div>
+    </div>
+
+    <!-- Drop Zone -->
+    <div class="drop-zone" id="dropZone">
+      <input type="file" id="fileInput" hidden />
+      <div class="drop-zone-content">
+        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+        <button class="primary-btn" id="selectFileBtn">Select Files</button>
+        <p class="drop-hint">or drag and drop files here</p>
+        <span class="file-type-hint" id="fileTypeHint">Accepts .PDF files</span>
+      </div>
+    </div>
+
+    <!-- Uploaded Files List -->
+    <div class="file-list-container hidden" id="fileListContainer">
+      <div class="file-list-header">
+        <h4>Selected Files (<span id="fileCount">0</span>)</h4>
+        <button class="clear-btn" id="clearFilesBtn"><i class="fa-solid fa-xmark"></i> Clear All</button>
+      </div>
+      <ul class="file-list" id="fileList"></ul>
+    </div>
+
+    <!-- Dynamic Tool Options -->
+    <div class="options-panel hidden" id="optionsPanel"></div>
+
+    <!-- Action & Status -->
+    <div class="action-area hidden" id="actionArea">
+      <button class="process-btn" id="processBtn">
+        <span id="processBtnText">Process PDF</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </section>
+
+  <!-- Features / Why Us Section -->
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-item">
+        <i class="fa-solid fa-lock"></i>
+        <h4>100% Secure & Private</h4>
+        <p>All processing happens locally in your browser using WebAssembly & JS. Files are never uploaded to any server.</p>
+      </div>
+      <div class="feature-item">
+        <i class="fa-solid fa-bolt"></i>
+        <h4>Lightning Fast</h4>
+        <p>No upload or download wait times. Process large documents instantly with zero server lag.</p>
+      </div>
+      <div class="feature-item">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h4>Works Everywhere</h4>
+        <p>Fully responsive design that works smoothly on Windows, Mac, Linux, Android, and iOS browsers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 <strong>PDFMaster</strong> — Built as a Client-Side Web Project. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <!-- Client-Side Libraries (CDNs) -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
